@@ -504,7 +504,7 @@ References:
 Steps:
 
 1. Remove aria-hidden="true" from the body element.
-2. Remove aria-hidden from links, buttons and inputs, or make them not focusable.
+2. Remove aria-hidden from containers with links, buttons and inputs, or add inert to the container. The scanner does not count focusable elements inside an inert subtree.
 
 Verify:
 

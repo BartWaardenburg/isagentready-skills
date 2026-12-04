@@ -3589,7 +3589,7 @@
             "code_example": null
           },
           {
-            "action": "Remove aria-hidden from links, buttons and inputs, or make them not focusable.",
+            "action": "Remove aria-hidden from containers with links, buttons and inputs, or add inert to the container. The scanner does not count focusable elements inside an inert subtree.",
             "order": 2,
             "language": null,
             "code_example": null
@@ -3640,7 +3640,7 @@
           "name": "Verkeerd gebruik van aria-hidden",
           "steps": [
             "Verwijder aria-hidden=\"true\" van het body-element.",
-            "Verwijder aria-hidden van links, knoppen en inputs, of maak ze niet focusbaar."
+            "Verwijder aria-hidden van containers met links, knoppen en inputs, of zet inert op de container. De scanner telt geen focusbare elementen binnen een inert-deel van de pagina."
           ],
           "why": "aria-hidden=\"true\" haalt elementen uit de accessibility tree. Op de <body> of op focusbare elementen beschadigt dat de tree die AI-agents gebruiken.",
           "fix_summary": "Verwijder aria-hidden van de body en van focusbare elementen.",

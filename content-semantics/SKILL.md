@@ -232,12 +232,13 @@ Verify: no read-only shell check gives a pass or fail. Use the rescan command.
 <a id="ia.aria-hidden"></a>
 ### 3.14 aria-hidden misuse
 
-Passes when `aria-hidden="true"` is not on `<body>` and not on a container with links, buttons or inputs. `aria-hidden` on `<body>` fails.
+Passes when `aria-hidden="true"` is not on `<body>` and not on a container with links, buttons or inputs. `aria-hidden` on `<body>` fails. The scanner does not count focusable elements inside an `inert` subtree. The `inert` attribute can be on the container or on an ancestor.
 
-1. Remove `aria-hidden` from `<body>` and from containers with focusable elements.
-2. To hide inactive content, use `hidden` or `inert`. These attributes also remove focus:
+1. Remove `aria-hidden` from `<body>`.
+2. For a container with focusable elements, remove `aria-hidden` or add `inert` to the container.
+3. To hide inactive content, use `hidden` or `inert`. These attributes also remove focus. You can keep `aria-hidden` next to `inert` as a fallback for older assistive technology:
    ```html
-   <div id="old-panel" inert>...</div>
+   <div id="old-panel" aria-hidden="true" inert>...</div>
    ```
 
 Verify: `curl -sf https://example.com/ | grep -c '<body[^>]*aria-hidden="true"'` (expect 0)
